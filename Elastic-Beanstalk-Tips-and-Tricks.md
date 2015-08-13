@@ -11,19 +11,56 @@ Set autoscale group health check: a must do for load balanced environment
 =====
 http://www.onegeek.com.au/articles/lessons-learned-configuring-a-ha-multi-docker-container-elastic-beanstalk
 
-How to setup https with eb_deployer
+How to SSL certificates with eb_deployer
 ====
-````yaml
-common:
-  option_settings:
-    - namespace: aws:elb:loadbalancer
-      option_name: LoadBalancerHTTPSPort
-      value: "443"
-    - namespace: aws:elasticbeanstalk:application
-      option_name: Application Healthcheck URL
-      value: "/"
-    - namespace: aws:elb:loadbalancer
-      option_name: SSLCertificateId
-      value: "<%= @env.server_certificate %>"
+1. Use aws cli to figure out certificates ARNS:
+    ````terminal
+    % aws iam list-server-certificates
+    {
+        "ServerCertificateMetadataList": [
+            {
+                "ServerCertificateId": "XXXXXXXXXX",
+                "ServerCertificateName": "my-production-ssl-certificate",
+                "Expiration": "2015-12-18T23:59:59Z",
+                "Path": "/",
+                "Arn": "arn:aws:iam::xxxxxxxx:server-certificate/my-production-ssl-certificate",
+                "UploadDate": "2015-06-18T18:37:03Z"
+            },
+            {
+                "ServerCertificateId": "XXXXXXXXX",
+                "ServerCertificateName": "my-staging-ssl-certificate",
+                "Expiration": "2016-07-06T12:00:00Z",
+                "Path": "/",
+                "Arn": "arn:aws:iam::xxxxxxx:server-certificate/my-staging-ssl-certificate",
+                "UploadDate": "2015-06-29T18:53:24Z"
+            },
+       }]
+    }
+    ````
 
-````
+1. Configure aws:elb:loadbalancer#SSLCertificateId option for each environment. Note the SSLCertificateId value should actually be certificate ARN in previous commands output
+    ````yaml
+    common:
+      option_settings:
+        - namespace: aws:elb:loadbalancer
+          option_name: LoadBalancerHTTPSPort
+          value: "443"
+        - namespace: aws:elasticbeanstalk:application
+          option_name: Application Healthcheck URL
+          value: "/"
+        
+    environments:
+      staging:
+        option_settings:
+          - namespace: aws:elb:loadbalancer
+            option_name: SSLCertificateId
+            value: "arn:aws:iam::xxxxxxx:server-certificate/my-staging-ssl-certificate"
+     production:
+        option_settings:
+          - namespace: aws:elb:loadbalancer
+            option_name: SSLCertificateId
+            value: "arn:aws:iam::xxxxxxx:server-certificate/my-production-ssl-certificate"
+    
+    ````
+
+1. Deploy and give it a try.
