@@ -13,6 +13,8 @@ http://www.onegeek.com.au/articles/lessons-learned-configuring-a-ha-multi-docker
 
 How to SSL certificates with eb_deployer
 ====
+Today, anything you deployed with serious usage should be under https. It is very quick to configure the SSL with eb_deployer given you have uploaded the certificates follow http://docs.aws.amazon.com/IAM/latest/UserGuide/ManagingServerCerts.html#UploadSignedCert.
+
 1. Use aws cli to figure out certificates ARNS:
     ````terminal
     % aws iam list-server-certificates
