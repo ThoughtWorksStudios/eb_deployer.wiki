@@ -1,6 +1,6 @@
 This page includes a list of tips and tricks for new Elastic Beanstalk users. They are not eb_deployer specific, but mostly has a straightforward implementation in eb_deployer.
 
-* [Set autoscale group health check to get self-healing work](#set-autoscale-group-health-check-a-must-do-for-load-balanced-environment)
+* [Set autoscale group health check to get self-healing work](#set-autoscale-group-health-check-to-get-self-healing-work)
 * [SSL certificates in 3 steps](#ssl-certificates-in-3-steps)
 * [Set "inactive_settings" for saving cost on blue green deployment](#set-inactive_settings-for-saving-cost-on-blue-green-deployment)
 
