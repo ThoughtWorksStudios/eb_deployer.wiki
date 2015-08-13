@@ -126,6 +126,3 @@ Similarly if you are confident traffic to inactive will die out in a specific pe
         value: "900"
 ````
 The above configuration will wait at least 15 minutes (900 seconds) to kill the last instance in inactive, and in most case it is safe. Also the scale down process is off from the deployment process, so the deployment time will not increase even you have long Cooldown buffer.
-
-Write your application log and temp file to instance storage
-====
