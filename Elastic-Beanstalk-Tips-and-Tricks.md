@@ -1,13 +1,13 @@
 This page includes a list of tips and tricks for new Elastic Beanstalk users. They are not eb_deployer specific, but mostly has a straightforward implementation in eb_deployer.
 
-* [Set autoscale group health check: a must do for load balanced environment](#set-autoscale-group-health-check-a-must-do-for-load-balanced-environment)
+* [Set autoscale group health check to get self-healing work](#set-autoscale-group-health-check-a-must-do-for-load-balanced-environment)
 * [How to SSL certificates](#how-to-ssl-certificates-with-eb_deployer)
 * "inactive_settings" for saving cost on blue green deployment
 * How to avoid elasticbeanstalk setup default SSH security group rule for you
 * How to setup papertrail integration on Elastic Beanstalk
 
 
-Set autoscale group health check get make self-healing work
+Set autoscale group health check to get self-healing work
 =====
 Autoscale group is awesome not only because it provides elastic scaling but also it is a self-healing mechanism. Bad instances can be detected, terminated and new instances can be provisioned to replace them. But this is not by default enabled for ElasticBeanstalk environments. To enable that you need setup both ELB health check and autoscale group health check.
 
