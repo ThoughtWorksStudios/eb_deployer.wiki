@@ -2,7 +2,7 @@ This page includes a list of tips and tricks for new Elastic Beanstalk users. Th
 
 * [Set autoscale group health check to get self-healing work](#set-autoscale-group-health-check-a-must-do-for-load-balanced-environment)
 * [How to SSL certificates](#how-to-ssl-certificates-with-eb_deployer)
-* "inactive_settings" for saving cost on blue green deployment
+* Set "inactive_settings" for saving cost on blue green deployment
 * How to avoid elasticbeanstalk setup default SSH security group rule for you
 * How to setup papertrail integration on Elastic Beanstalk
 
@@ -86,3 +86,44 @@ Today, anything you deployed with serious usage should be under https. It is ver
     ````
 
 1. Deploy and give it a try.
+
+Set "inactive_settings" for saving cost on blue green deployment
+====
+There are mostly 2 flavors of blue green implementation on AWS: switch routing on ELB (e.g. asguard) or on DNS record (e.g. our eb_deployer). Both has pros and cons. DNS switching approach is safer for on going requests and less intrusive for application's own infrastructure, but has the con that it is never theoretically safe for killing the inactive environment because of DNS caching. 
+
+But isn't keep a full environment but not serving requests a big waste? eb_deployer solves this problem by allow you set special settings that only applied when environment become inactive.
+Here is an example using "inactive-settings option" to change the autoscale group min size to 1:
+````yaml
+    option_settings:
+      - namespace: aws:autoscaling:asg
+        option_name: MinSize
+        value: "5"
+    inactive_settings:
+      - namespace: aws:autoscaling:asg
+        option_name: MinSize
+        value: "1"
+````
+This allow an environment scale down to 1 instance gracefully along with traffic dropping after become inactive. Thus helps us cope with DNS cache problem, and also provides us a safe-net for bad version. 
+
+Similarly if you are confident traffic to inactive will die out in a specific period of time, you can use following settings to gradually kill idle instances to 0 to save cost. 
+````yaml
+    option_settings:
+      # providing least redundancy
+      - namespace: aws:autoscaling:asg
+        option_name: MinSize
+        value: "2"
+      # make sure cooldown is reset back to default when environment become active again
+      - namespace: aws:autoscaling:asg
+        option_name: Cooldown
+        value: "360"
+    inactive_settings:
+      # reduce instance count to 0 to save cost
+      - namespace: aws:autoscaling:asg
+        option_name: MinSize
+        value: "0"
+      # make sure cooldown is big enough to cope with DNS cache
+      - namespace: aws:autoscaling:asg
+        option_name: Cooldown
+        value: "900"
+````
+The above configuration will wait at least 15 minutes (900 seconds) to kill the last instance in inactive, and in most case it is safe. Also the scale down process is off from the deployment process, so the deployment time will not increase even you have long Cooldown buffer.
