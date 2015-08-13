@@ -7,9 +7,29 @@ This page includes a list of tips and tricks for new Elastic Beanstalk users. Th
 * How to setup papertrail integration on Elastic Beanstalk
 
 
-Set autoscale group health check: a must do for load balanced environment
+Set autoscale group health check get make self-healing work
 =====
-http://www.onegeek.com.au/articles/lessons-learned-configuring-a-ha-multi-docker-container-elastic-beanstalk
+Autoscale group is awesome not only because it provides elastic scaling but also it is a self-healing mechanism. Bad instances can be detected, terminated and new instances can be provisioned to replace them. But this is not by default enabled for ElasticBeanstalk environments. To enable that you need setup both ELB health check and autoscale group health check.
+
+To enable ELB health check, in option settings section:
+````yaml
+  - namespace: aws:elasticbeanstalk:application
+    option_name: Application Healthcheck URL
+    value: "/"    
+````
+To enable autoscale group health check, in your .ebextensions folder put in a config file:
+````yaml
+ Resources:
+   AWSEBAutoScalingGroup:
+     Type: "AWS::AutoScaling::AutoScalingGroup"
+     Properties:
+       HealthCheckType: "ELB"
+       HealthCheckGracePeriod: "600"
+````
+
+The second step (autoscale group health check) is often get skipped, which will result in a weird situation: when ELB marks an instance bad and removes it from load balancing, autoscale group still thinks the instance is good so there is no new instance provisioned to replace it. You can end up with running out instances and whole service goes down.
+
+Read more at: http://www.onegeek.com.au/articles/lessons-learned-configuring-a-ha-multi-docker-container-elastic-beanstalk
 
 How to SSL certificates with eb_deployer
 ====
