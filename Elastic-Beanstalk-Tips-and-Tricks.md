@@ -87,9 +87,10 @@ Today, anything you deployed with serious usage should be under https. It is ver
 
 Set "inactive_settings" for saving cost on blue green deployment
 ====
-There are mostly 2 flavors of blue green implementation on AWS: switch routing on ELB (e.g. asguard) or on DNS record (e.g. our eb_deployer). Both has pros and cons. DNS switching approach is safer for on going requests and less intrusive for application's own infrastructure, but has the con that it is never theoretically safe for killing the inactive environment because of DNS caching. 
+There are mostly 2 flavors of blue green implementation on AWS: switch routing on ELB (e.g. asguard) or on DNS record (e.g. our eb_deployer). Both has pros and cons. DNS switching approach is safer for on going requests and less intrusive for application's own infrastructure, but has the con that it is never theoretically safe to terminate inactive environment because of DNS caching. 
 
-But isn't keep a full environment but not serving requests a big waste? eb_deployer solves this problem by allow you set special settings that only applied when environment become inactive.
+But isn't keep a full environment not serving requests a big waste? eb_deployer solves this problem by allow you set special settings to environments that only applied when they become inactive.
+
 Here is an example using "inactive-settings option" to change the autoscale group min size to 1:
 ````yaml
     option_settings:
@@ -101,7 +102,7 @@ Here is an example using "inactive-settings option" to change the autoscale grou
         option_name: MinSize
         value: "1"
 ````
-This allow an environment scale down to 1 instance gracefully along with traffic dropping after become inactive. Thus helps us cope with DNS cache problem, and also provides us a safe-net for bad version. 
+With this setting an environment will scale down to 1 instance gracefully along with traffic dropping after become inactive. 
 
 Similarly if you are confident traffic to inactive will die out in a specific period of time, you can use following settings to gradually kill idle instances to 0 to save cost. 
 ````yaml
