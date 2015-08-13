@@ -1,7 +1,7 @@
 This page includes a list of tips and tricks for new Elastic Beanstalk users. They are not eb_deployer specific, but mostly has a straightforward implementation in eb_deployer.
 
 * [Set autoscale group health check to get self-healing work](#set-autoscale-group-health-check-a-must-do-for-load-balanced-environment)
-* [How to SSL certificates](#how-to-ssl-certificates-with-eb_deployer)
+* [SSL certificates in 3 steps](#ssl-certificates-in-3-steps)
 * [Set "inactive_settings" for saving cost on blue green deployment](#set-inactive_settings-for-saving-cost-on-blue-green-deployment)
 
 
@@ -29,7 +29,7 @@ The second step (autoscale group health check) is often get skipped, which will 
 
 Read more at: http://www.onegeek.com.au/articles/lessons-learned-configuring-a-ha-multi-docker-container-elastic-beanstalk
 
-How to SSL certificates
+SSL certificates in 3 steps
 ====
 Today, anything you deployed with serious usage should be under https. It is very quick to configure SSL with eb_deployer given you have uploaded the certificates follow [AWS guide](http://docs.aws.amazon.com/IAM/latest/UserGuide/ManagingServerCerts.html#UploadSignedCert).
 
