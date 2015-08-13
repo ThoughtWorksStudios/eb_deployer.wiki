@@ -2,9 +2,7 @@ This page includes a list of tips and tricks for new Elastic Beanstalk users. Th
 
 * [Set autoscale group health check to get self-healing work](#set-autoscale-group-health-check-a-must-do-for-load-balanced-environment)
 * [How to SSL certificates](#how-to-ssl-certificates-with-eb_deployer)
-* Set "inactive_settings" for saving cost on blue green deployment
-* How to avoid elasticbeanstalk setup default SSH security group rule for you
-* How to setup papertrail integration on Elastic Beanstalk
+* [Set "inactive_settings" for saving cost on blue green deployment](#set-inactive_settings-for-saving-cost-on-blue-green-deployment)
 
 
 Set autoscale group health check to get self-healing work
