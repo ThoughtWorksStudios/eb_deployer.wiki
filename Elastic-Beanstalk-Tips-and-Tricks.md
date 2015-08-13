@@ -9,3 +9,4 @@ This page includes a list of tips and tricks for new Elastic Beanstalk users. Th
 
 Set autoscale group health check: a must do for load balanced environment
 =====
+http://www.onegeek.com.au/articles/lessons-learned-configuring-a-ha-multi-docker-container-elastic-beanstalk
