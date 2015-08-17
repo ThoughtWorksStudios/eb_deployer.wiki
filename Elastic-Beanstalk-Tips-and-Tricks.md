@@ -210,4 +210,4 @@ Add a "resources" section into your eb_deployer.yml
         namespace: aws:autoscaling:launchconfiguration
         option_name: IamInstanceProfile
 ````
-In the above example we defined a instance profile with policies enable specific accesses to S3 and SQS. Then map the instance profile name (output of the template) to Elastic Beanstalk option settings.
+In the above example we defined a instance profile with policies enable specific accesses to S3 and SQS. Then map the instance profile name (output of the template) to Elastic Beanstalk option settings. Now every instance provisioned by Elastic Beanstalk will have the specified access, without needs of our AWS keys.
