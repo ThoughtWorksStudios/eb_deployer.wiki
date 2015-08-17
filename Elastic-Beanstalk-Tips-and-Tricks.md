@@ -3,6 +3,7 @@ This page includes a list of tips and tricks for new Elastic Beanstalk users. Th
 * [Set autoscale group health check to get self-healing work](#set-autoscale-group-health-check-to-get-self-healing-work)
 * [SSL certificates in 3 steps](#ssl-certificates-in-3-steps)
 * [Set "inactive_settings" for saving cost on blue green deployment](#set-inactive_settings-for-saving-cost-on-blue-green-deployment)
+* [Setup Instance Profile For Your EC2 Instances](#setup-instance-profile-for-your-ec2-instances)
 
 
 Set autoscale group health check to get self-healing work
@@ -210,4 +211,4 @@ Add a "resources" section into your eb_deployer.yml
         namespace: aws:autoscaling:launchconfiguration
         option_name: IamInstanceProfile
 ````
-In the above example we defined a instance profile with policies enable specific accesses to S3 and SQS. Then map the instance profile name (output of the template) to Elastic Beanstalk option settings. Now every instance provisioned by Elastic Beanstalk will have the specified access, without needs of our AWS keys.
+In the above example we defined an instance profile with policies enable specific accesses to S3 and SQS. Then map the instance profile name (output of the template) to Elastic Beanstalk option settings. Now every instance provisioned by Elastic Beanstalk will have the specified access, without needs of our AWS keys.
