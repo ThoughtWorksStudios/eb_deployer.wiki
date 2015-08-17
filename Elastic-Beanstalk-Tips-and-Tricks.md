@@ -126,3 +126,88 @@ Similarly if you are confident traffic to inactive will die out in a specific pe
         value: "900"
 ````
 The above configuration will wait at least 15 minutes (900 seconds) to kill the last instance in inactive, and in most case it is safe. Also the scale down process is off from the deployment process, so the deployment time will not increase even you have long Cooldown buffer.
+
+Setup Instance Profile For Your EC2 Instances
+====
+Your application will likely to use other AWS services. It is very easy to make a mistake directly put your AWS keys into the app for making those API calls work. Instead you should setup an IAM instance profile and make your instances bootstrap with it. This way you can exactly define what the machine can do and avoid the risk that someone uses your leaked AWS keys to mine bit coins. 
+
+You can use AWS cli tool to setup instance profiles and manage it outside of your Elastic Beanstalk Environments. With eb_deployer you have a more self-contained way doing this:
+
+Create a CloudFormation template to define your resources stack, e.g. config/my-resources.json:
+````json
+{
+  "Outputs": {
+    "InstanceProfile": {
+      "Description": "defines what ec2 instance can do with aws resources",
+      "Value": { "Ref":  "InstanceProfile" }
+    }
+  },
+
+  "Resources": {
+    "Role": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Statement": [{
+            "Effect": "Allow",
+            "Principal": {
+              "Service": ["ec2.amazonaws.com"]
+            },
+            "Action": ["sts:AssumeRole"]
+          }]
+        },
+        "Path": "/",
+        "Policies": [ {
+          "PolicyName": "S3Access",
+          "PolicyDocument": {
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "s3:Get*",
+                  "s3:List*",
+                  "s3:PutObject"
+                ],
+                "Resource": "*"
+              }
+            ]
+          }
+        }, {
+          "PolicyName": "SQSAccess",
+          "PolicyDocument": {
+            "Statement": [ {
+              "Effect": "Allow",
+              "Action": [
+                "sqs:ChangeMessageVisibility",
+                "sqs:DeleteMessage",
+                "sqs:ReceiveMessage",
+                "sqs:SendMessage"
+              ],
+              "Resource": "*"
+            }]
+          }
+        }]
+      }
+    },
+    "InstanceProfile": {
+      "Type": "AWS::IAM::InstanceProfile",
+      "Properties": {
+        "Path": "/",
+        "Roles": [ { "Ref": "Role" } ]
+      }
+    }
+  }
+}
+````
+Add a "resources" section into your eb_deployer.yml
+````yaml
+  resources:
+    template: config/my-resources.json
+    capabilities:
+      - CAPABILITY_IAM
+    outputs:
+      InstanceProfile:
+        namespace: aws:autoscaling:launchconfiguration
+        option_name: IamInstanceProfile
+````
+In the above example we defined a instance profile with policies enable specific accesses to S3 and SQS. Then map the instance profile name (output of the template) to Elastic Beanstalk option settings.
