@@ -1,4 +1,4 @@
-This page includes a list of tips and tricks for new Elastic Beanstalk users. They are not eb_deployer specific, but mostly has a straightforward implementation in eb_deployer.
+This page includes a list of tips and tricks for new Elastic Beanstalk users. They are not [eb_deployer](https://github.com/ThoughtWorksStudios/eb_deployer) specific, but mostly has a straightforward implementation in [eb_deployer](https://github.com/ThoughtWorksStudios/eb_deployer).
 
 * [Set autoscale group health check to get self-healing work](#set-autoscale-group-health-check-to-get-self-healing-work)
 * [SSL certificates in 3 steps](#ssl-certificates-in-3-steps)
@@ -32,7 +32,7 @@ Read more at: http://www.onegeek.com.au/articles/lessons-learned-configuring-a-h
 
 SSL certificates in 3 steps
 ====
-Today, anything you deployed with serious usage should be under https. It is very quick to configure SSL with eb_deployer given you have uploaded the certificates follow [AWS guide](http://docs.aws.amazon.com/IAM/latest/UserGuide/ManagingServerCerts.html#UploadSignedCert).
+Today, anything you deployed with serious usage should be under https. It is very quick to configure SSL with [eb_deployer](https://github.com/ThoughtWorksStudios/eb_deployer) given you have uploaded the certificates follow [AWS guide](http://docs.aws.amazon.com/IAM/latest/UserGuide/ManagingServerCerts.html#UploadSignedCert).
 
 1. Use aws cli to figure out certificates ARNS:
     ````terminal
@@ -88,9 +88,9 @@ Today, anything you deployed with serious usage should be under https. It is ver
 
 Set "inactive_settings" for saving cost on blue green deployment
 ====
-There are mostly 2 flavors of blue green implementation on AWS: switch routing on ELB (e.g. asguard) or on DNS record (e.g. our eb_deployer). Both has pros and cons. DNS switching approach is safer for on going requests and less intrusive for application's own infrastructure, but has the con that it is never theoretically safe to terminate inactive environment because of DNS caching. 
+There are mostly 2 flavors of blue green implementation on AWS: switch routing on ELB (e.g. asguard) or on DNS record (e.g. our [eb_deployer](https://github.com/ThoughtWorksStudios/eb_deployer)). Both has pros and cons. DNS switching approach is safer for on going requests and less intrusive for application's own infrastructure, but has the con that it is never theoretically safe to terminate inactive environment because of DNS caching. 
 
-But isn't keep a full environment not serving requests a big waste? eb_deployer solves this problem by allow you set special settings to environments that only applied when they become inactive.
+But isn't keep a full environment not serving requests a big waste? [eb_deployer](https://github.com/ThoughtWorksStudios/eb_deployer) solves this problem by allow you set special settings to environments that only applied when they become inactive.
 
 Here is an example using "inactive-settings option" to change the autoscale group min size to 1:
 ````yaml
@@ -132,7 +132,7 @@ Setup Instance Profile For Your EC2 Instances
 ====
 Your application will likely to use other AWS services. It is very easy to make a mistake directly put your AWS keys into the app for making those API calls work. Instead you should setup an IAM instance profile and make your instances bootstrap with it. This way you can exactly define what the machine can do and avoid the risk that someone uses your leaked AWS keys to mine bit coins. 
 
-You can use AWS cli tool to setup instance profiles and manage it outside of your Elastic Beanstalk Environments. With eb_deployer you have a more self-contained way doing this:
+You can use AWS cli tool to setup instance profiles and manage it outside of your Elastic Beanstalk Environments. But with [eb_deployer](https://github.com/ThoughtWorksStudios/eb_deployer) you have a more self-contained way doing this:
 
 Create a CloudFormation template to define your resources stack, e.g. config/my-resources.json:
 ````json
