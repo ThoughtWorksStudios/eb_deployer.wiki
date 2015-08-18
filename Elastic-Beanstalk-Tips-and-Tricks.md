@@ -4,6 +4,7 @@ This page includes a list of tips and tricks for new Elastic Beanstalk users. Th
 * [SSL certificates in 3 steps](#ssl-certificates-in-3-steps)
 * [Set "inactive_settings" for saving cost on blue green deployment](#set-inactive_settings-for-saving-cost-on-blue-green-deployment)
 * [Setup Instance Profile For Your EC2 Instances](#setup-instance-profile-for-your-ec2-instances)
+* [How to manage application configuration](#how-to-manage-application-configuration)
 
 
 Set autoscale group health check to get self-healing work
@@ -212,3 +213,41 @@ Add a "resources" section into your eb_deployer.yml
         option_name: IamInstanceProfile
 ````
 In the above example we defined an instance profile with policies enable specific accesses to S3 and SQS. Then map the instance profile name (output of the template) to Elastic Beanstalk option settings. Now every instance provisioned by Elastic Beanstalk will have the specified access, without needs of our AWS keys.
+
+How to manage application configuration
+======
+
+Environment variables is the most straightforward way to configure simple application on Elastic Beanstalk. What needed is just a list of option settings, such as following:
+````yaml
+    - namespace: aws:elasticbeanstalk:application:environment
+      option_name: MY_DATABASE
+      value: mydatabase.myinterneldomain.com
+````
+Then your application can read configuration values via environment variables at runtime. (Or via system properties if it is a java application).
+
+But what if the applications needs thirty configuration options? Downloading configuration files from somewhere else at deploy time makes a lot of sense.  
+
+For example you can store your configuration files into a S3 bucket, and download them to proper places during deployment via .ebextensions:
+
+````yaml
+"/usr/share/tomcat7/lib/local.properties":  
+    mode: "000777" 
+    owner: ec2-user 
+    group: ec2-user
+    source: https://my-app-config.s3.amazonaws.com/local.properties
+    
+Resources:
+  AWSEBAutoScalingGroup:
+    Metadata:
+      AWS::CloudFormation::Authentication:
+        S3Access:
+          type: S3
+          roleName: aws-elasticbeanstalk-ec2-role
+          buckets: my-app-configs
+````
+
+The Resources part in previous example is for granting S3 bucket access from all your Elastic Beanstalk EC2 instances. You can use IAM instance profile to setup the access fine-grained control is needed. Take a look at previous tips: [Setup Instance Profile For Your EC2 Instances](#setup-instance-profile-for-your-ec2-instances)
+
+This approach is also applied to other type of data your application need, such as license, seed data.
+
+Thanks [@cpilsworth](https://twitter.com/cpilsworth) contributing this tips. And the tip itself is from an awesome [stackoverflow answer](http://serverfault.com/questions/675217/getting-files-from-an-s3-bucket-using-iam-role-credentials/678032#678032). 
