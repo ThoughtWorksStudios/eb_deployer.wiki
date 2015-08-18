@@ -250,4 +250,4 @@ The Resources part in previous example is for granting S3 bucket access from all
 
 This approach is also applied to other type of data your application need, such as license, seed data.
 
-Thanks [@cpilsworth](https://twitter.com/cpilsworth) contributing this tips. And the tip itself is from an awesome [stackoverflow answer](http://serverfault.com/questions/675217/getting-files-from-an-s3-bucket-using-iam-role-credentials/678032#678032). 
+Thanks [@cpilsworth](https://twitter.com/cpilsworth) for suggesting this tip. And the tip itself is from an awesome [stackoverflow answer](http://serverfault.com/questions/675217/getting-files-from-an-s3-bucket-using-iam-role-credentials/678032#678032). 
