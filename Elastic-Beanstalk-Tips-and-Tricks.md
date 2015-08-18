@@ -225,16 +225,16 @@ Environment variables is the most straightforward way to configure simple applic
 ````
 Then your application can read configuration values via environment variables at runtime. (Or via system properties if it is a java application).
 
-But what if the applications needs thirty configuration options? Downloading configuration files from somewhere else at deploy time makes a lot of sense.  
+But what if the applications needs thirty configuration options? Then downloading configuration files from somewhere else at deployment time makes a lot of sense.  
 
-For example you can store your configuration files into a S3 bucket, and download them to proper places during deployment via .ebextensions:
+For example you can store your configuration files into a S3 bucket, and download them to proper places during deployment by adding config file into .ebextensions:
 
 ````yaml
-"/usr/share/tomcat7/lib/local.properties":  
+"/usr/share/tomcat7/lib/my-app.properties":  
     mode: "000777" 
     owner: ec2-user 
     group: ec2-user
-    source: https://my-app-config.s3.amazonaws.com/local.properties
+    source: https://my-app-config.s3.amazonaws.com/my-app.properties
     
 Resources:
   AWSEBAutoScalingGroup:
@@ -246,8 +246,8 @@ Resources:
           buckets: my-app-configs
 ````
 
-The Resources part in previous example is for granting S3 bucket access from all your Elastic Beanstalk EC2 instances. You can use IAM instance profile to setup the access fine-grained control is needed. Take a look at previous tips: [Setup Instance Profile For Your EC2 Instances](#setup-instance-profile-for-your-ec2-instances)
+The Resources part in previous example is for granting S3 bucket access from all your Elastic Beanstalk EC2 instances. You can use IAM instance profile to setup the access if fine-grained control is needed. Take a look at previous tips: [Setup Instance Profile For Your EC2 Instances](#setup-instance-profile-for-your-ec2-instances)
 
-This approach is also applied to other type of data your application need, such as license, seed data.
+This approach is also applied to other type of data your application need, such as licenses, database seed data.
 
-Thanks [@cpilsworth](https://twitter.com/cpilsworth) for suggesting this tip. And the tip itself is from an awesome [stackoverflow answer](http://serverfault.com/questions/675217/getting-files-from-an-s3-bucket-using-iam-role-credentials/678032#678032). 
+Thanks [@cpilsworth](https://twitter.com/cpilsworth) for suggesting this tip. And the tip itself is from  [an awesome stackoverflow answer](http://serverfault.com/questions/675217/getting-files-from-an-s3-bucket-using-iam-role-credentials/678032#678032). 
