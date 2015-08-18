@@ -15,7 +15,7 @@ Setup AWS credentials:
 
 Run Rails generator to generate configurations and rake file:
 
-		rails generate eb_deployer:install
+	rails generate eb_deployer:install
 
 It will setup AWS Elastic Beanstalk blue-green deployment configuration with a Postgres RDS instance as your Rails' backend database.
 The followings are details:
@@ -41,7 +41,7 @@ Then, when you're ready to deploy a production environment:
 
 You can run the following command to see full document of these tasks
 
-        rake -D eb
+    rake -D eb
 
 ## Alternatives
 A rails specific alternative to this process is the [AlienFast elastic-beanstalk gem](https://github.com/alienfast/elastic-beanstalk) which is a DRY configuration based approach that utilizes eb_deployer. 
