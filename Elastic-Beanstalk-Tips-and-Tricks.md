@@ -131,7 +131,7 @@ The above configuration will wait at least 15 minutes (900 seconds) to kill the 
 
 Setup Instance Profile For Your EC2 Instances
 ====
-Your application will likely to use other AWS services. It is very easy to make a mistake directly put your AWS keys into the app for making those API calls work. Instead you should setup an IAM instance profile and make your instances bootstrap with it. This way you can exactly define what the machine can do and avoid the risk that someone uses your leaked AWS keys to farm Bitcoins. 
+Your application will likely to use other AWS services. It is very easy to make a mistake directly put your AWS keys into the app for making those API calls work. Instead you should setup an IAM instance profile and make your instances bootstrap with it. This way you can exactly define what the machine can do and avoid the risk that someone uses your leaked AWS keys to steal your customer data or farm Bitcoins. 
 
 You can use AWS cli tool to setup instance profiles and manage it outside of your Elastic Beanstalk Environments. But with [eb_deployer](https://github.com/ThoughtWorksStudios/eb_deployer) you have a more self-contained way doing this:
 
