@@ -39,5 +39,9 @@ Then, when you're ready to deploy a production environment:
 
 	EB_DEPLOYER_ENV=production rake eb:deploy
 
+You can run the following command to see full document of these tasks
+
+        rake -D eb
+
 ## Alternatives
 A rails specific alternative to this process is the [AlienFast elastic-beanstalk gem](https://github.com/alienfast/elastic-beanstalk) which is a DRY configuration based approach that utilizes eb_deployer. 
