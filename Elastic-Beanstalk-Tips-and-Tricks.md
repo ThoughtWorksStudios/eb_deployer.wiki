@@ -227,7 +227,7 @@ Then your application can read configuration values via environment variables at
 
 But what if the application needs thirty configuration options? In this case downloading configuration files from somewhere else makes a lot of sense.  
 
-For example you can store your configuration files into a S3 bucket, and download them to proper places during deployment. Here is a sample config file in .ebextensions:
+For example you can store your configuration files into a S3 bucket, and download them to proper places during deployment. Here is a sample config file in .ebextensions doing that:
 
 ````yaml
 "/usr/share/tomcat7/lib/my-app.properties":  
