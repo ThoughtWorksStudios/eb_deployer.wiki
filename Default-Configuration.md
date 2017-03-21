@@ -1,4 +1,4 @@
-    # applicaiton name
+    # application name
     application: your-app-name
     
     # common settings for all environments
